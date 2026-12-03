@@ -61,7 +61,6 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 
 > 注意
 > - 吹き出しは、`【吹き出し：…】` と書いてある場所に、ビジュアルタブの「吹き出し」プルダウンから挿入してください。
-> - 調査写真は、`【ギャラリー】` の場所で「メディアを追加 > ギャラリーを作成」（3列）を使ってください。
 > - それ以外の部分は、テキストタブで編集するのが安全です（ビジュアルタブに切り替えると、HTMLが整形されることがあります）。
 
 ```html
@@ -73,14 +72,11 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 
 <div class="case-summary">
 <table>
-<tr><th>事例番号</th><td>CASE No.000</td></tr>
 <tr><th>ご依頼者</th><td></td></tr>
 <tr><th>調査対象</th><td></td></tr>
 <tr><th>調査内容</th><td></td></tr>
 <tr><th>調査期間</th><td></td></tr>
-<tr><th>調査費用</th><td></td></tr>
 <tr><th>調査結果</th><td></td></tr>
-<tr class="result"><th>その後</th><td><span>【結末】</span> 【補足】</td></tr>
 </table>
 </div>
 
@@ -113,15 +109,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 </div>
 
 <h2>ご提案した調査プランと費用</h2>
-<table class="std plans">
-<thead><tr><th></th><th class="chosen">プランA：○○<br><small>（今回のご依頼）</small></th><th>プランB：○○</th></tr></thead>
-<tbody>
-<tr><th>費用</th><td class="chosen"></td><td></td></tr>
-<tr><th>調査日</th><td class="chosen"></td><td></td></tr>
-<tr><th>体制</th><td class="chosen"></td><td></td></tr>
-<tr><th>特徴</th><td class="chosen"></td><td></td></tr>
-</tbody>
-</table>
+<p>【提案したプランと、そのプランを選んだ理由】</p>
 
 <h3>お見積もりの内訳</h3>
 <table class="std">
@@ -141,9 +129,6 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 </ul>
 <div class="sticky"><b>この日の成果：</b></div>
 
-【ギャラリー（3列）】
-<p class="note">※ 掲載用の画像は加工したイメージです。</p>
-
 <h2>調査結果</h2>
 <div class="stat-boxes">
 <div><b>0<small>回</small></b>不貞行為の証拠</div>
@@ -151,9 +136,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 <div><b>0<small>時間</small></b>総調査時間</div>
 </div>
 <h3>判明した事実</h3>
-<ul>
-<li></li>
-</ul>
+<p>【判明した事実を文章で】</p>
 
 <h2>その後 ― 依頼者が選んだ道と現在</h2>
 <ol class="step-list">
@@ -198,8 +181,6 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 .case-summary th, .case-summary td { border: none; border-bottom: 1px dashed #e2e2e2; background: none; padding: 9px 10px; text-align: left; }
 .case-summary tr:last-child th, .case-summary tr:last-child td { border-bottom: none; }
 .case-summary th { width: 7.5em; color: #9c1c38; white-space: nowrap; }
-.case-summary tr.result td { font-weight: 700; }
-.case-summary tr.result td span { background: #fbf1f3; color: #9c1c38; padding: 1px 6px; border-radius: 3px; }
 @media (max-width: 600px) {
   .case-summary th, .case-summary td { display: block; width: auto; padding: 0 4px; }
   .case-summary th { padding-top: 10px; border-bottom: none; font-size: 12.5px; }
@@ -218,12 +199,10 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 .blank-box.bb-point::before { background-color: #2d78c0; }
 .blank-box .ttl { font-weight: 700; color: #2d78c0; margin-bottom: 6px; }
 
-/* ===== 表：合計行・おすすめプラン列 ===== */
+/* ===== 表：合計行 ===== */
 .article table.std td.num { text-align: right; white-space: nowrap; }
 .article table.std tr.total td { background: #fbf1f3; font-weight: 700; }
 .article table.std tr.total td.num { color: #9c1c38; font-size: 16px; }
-.article table.plans th.chosen { background: #9c1c38; color: #fff; }
-.article table.plans td.chosen { background: #fff9fa; }
 .article .note { font-size: 12.5px; color: #666; }
 
 /* ===== 調査記録のタイムライン ===== */
@@ -293,4 +272,3 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 
 - 吹き出し用アイコン（依頼者・女性／依頼者・男性／担当調査員）。顔写真ではなくシルエットやイラストにする
 - 投稿者（編集部）のアイコン画像
-- 調査写真のギャラリー用画像（モザイク加工済み）
