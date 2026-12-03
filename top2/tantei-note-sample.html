@@ -382,8 +382,6 @@
   .case-summary th, .case-summary td { padding: 9px 10px; border-bottom: 1px dashed var(--line); text-align: left; vertical-align: top; }
   .case-summary tr:last-child th, .case-summary tr:last-child td { border-bottom: none; }
   .case-summary th { width: 7.5em; color: var(--key); font-weight: 700; white-space: nowrap; }
-  .case-summary tr.result td { font-weight: 700; }
-  .case-summary tr.result td span { background: var(--key-soft); color: var(--key); padding: 1px 6px; border-radius: 3px; }
   @media (max-width: 600px) {
     .case-summary { padding: 24px 12px 10px; }
     .case-summary th, .case-summary td { display: block; width: auto; border: none; padding: 0 4px; }
@@ -451,7 +449,7 @@
   .blank-box.bb-tab ul { margin-bottom: 8px; }
   .blank-box.bb-tab p { margin-bottom: 8px; }
 
-  /* テーブル（Cocoon標準テーブル＋合計行・おすすめ列の追加CSS） */
+  /* テーブル（Cocoon標準テーブル＋合計行の追加CSS） */
   .scrollable-table { overflow-x: auto; margin: 0 0 10px; }
   .entry-content table.std { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 500px; }
   .entry-content table.std th, .entry-content table.std td { border: 1px solid #ddd; padding: 9px 12px; text-align: left; vertical-align: top; line-height: 1.7; }
@@ -460,9 +458,6 @@
   .entry-content table.std td.num { text-align: right; white-space: nowrap; }
   .entry-content table.std tr.total td { background: var(--key-soft); font-weight: 700; }
   .entry-content table.std tr.total td.num { color: var(--key); font-size: 16px; }
-  .entry-content table.plans th.chosen { background: var(--key); color: #fff; }
-  .entry-content table.plans td.chosen { background: #fff9fa !important; }
-  .entry-content table.plans tbody th { background: #f4f4f4; white-space: nowrap; width: 6em; }
 
   /* 調査記録のタイムライン（追加CSS） */
   .timeline { list-style: none; margin: 0 0 12px 8px !important; padding: 0 0 0 4px !important; border-left: 2px solid var(--line); }
@@ -476,16 +471,6 @@
   /* Cocoon：付箋風ボックス（この日の成果） */
   .sticky { border-left: 6px solid var(--key); background: #fafafa; padding: 12px 16px; font-size: 14px; margin: 0 0 30px; border-radius: 0 6px 6px 0; }
   .sticky b { color: var(--key); }
-
-  /* WordPress標準：ギャラリー [gallery columns="3"] */
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0 6px; }
-  @media (max-width: 600px) { .gallery { grid-template-columns: 1fr 1fr; } }
-  .gallery figure { margin: 0; }
-  .gallery .ph {
-    aspect-ratio: 4 / 3; border-radius: 4px; background: repeating-linear-gradient(45deg, #dcdcdc, #dcdcdc 8px, #d2d2d2 8px, #d2d2d2 16px);
-    display: grid; place-items: center; text-align: center; color: #777; font-size: 11px; padding: 6px; line-height: 1.5;
-  }
-  .gallery figcaption { font-size: 11.5px; color: var(--text-soft); margin-top: 4px; text-align: center; }
 
   /* 数字で見る調査結果（追加CSS） */
   .stat-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 30px; }
@@ -620,14 +605,11 @@
 
           <div class="case-summary" data-cocoon="表＋追加CSS（記事テンプレート）">
             <table>
-              <tr><th>事例番号</th><td>CASE No.012</td></tr>
               <tr><th>ご依頼者</th><td>30代後半・女性（パート勤務）／東京都内在住</td></tr>
               <tr><th>調査対象</th><td>夫（40代前半・メーカー営業職）</td></tr>
               <tr><th>調査内容</th><td>浮気調査（行動調査・相手方の身元調査）</td></tr>
               <tr><th>調査期間</th><td>3日間（金曜日×3回／計18時間）</td></tr>
-              <tr><th>調査費用</th><td>297,000円（税込・経費込）</td></tr>
               <tr><th>調査結果</th><td>不貞行為の証拠を2回取得／相手女性の氏名・住所・勤務先を特定</td></tr>
-              <tr class="result"><th>その後</th><td><span>慰謝料120万円で示談成立</span> 夫婦は関係の再構築を選択</td></tr>
             </table>
           </div>
 
@@ -651,7 +633,6 @@
               <ul>
                 <li>パート勤務（週4日・事務）</li>
                 <li>結婚11年目、子ども2人（小学3年・年長）</li>
-                <li>夫の実家とは良好な関係</li>
               </ul>
             </div>
             <div>
@@ -659,7 +640,6 @@
               <ul>
                 <li>中堅メーカーの法人営業（課長職）</li>
                 <li>平日は電車通勤、帰宅は通常20時前後</li>
-                <li>社内での人望は厚く、家庭でも子煩悩</li>
               </ul>
             </div>
           </div>
@@ -701,26 +681,11 @@
 
           <!-- ========== 2 ========== -->
           <h2 id="proposal">ご提案した調査プランと費用</h2>
-          <p>面談の内容をもとに、2つのプランをご提示しました。Aさんのご予算は「できれば30万円前後まで」とのことでした。</p>
+          <p>面談の内容をもとに、調査プランをご提案しました。Aさんのご予算は「できれば30万円前後まで」とのことでした。</p>
 
-          <div class="scrollable-table" data-cocoon="表＋追加CSS（比較表）">
-            <table class="std plans">
-              <thead>
-                <tr><th></th><th class="chosen">プランA：曜日特定型<br><small>（今回のご依頼）</small></th><th>プランB：1か月パック</th></tr>
-              </thead>
-              <tbody>
-                <tr><th>費用</th><td class="chosen"><strong>約30万円</strong>（税込・経費込）</td><td>約55万円（税込・経費込）</td></tr>
-                <tr><th>調査日</th><td class="chosen">金曜日に限定し、最大3回</td><td>1か月の間で計40時間</td></tr>
-                <tr><th>時間</th><td class="chosen">1回あたり6時間（夕方〜深夜）</td><td>平日夜・土曜日も含めて調査</td></tr>
-                <tr><th>体制</th><td class="chosen">調査員2名＋車両1台</td><td>調査員2〜3名</td></tr>
-                <tr><th>特徴</th><td class="chosen">1回目で証拠が揃えば、残りは中止・返金</td><td>行動パターンが読めない場合に向く</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p>Aさんのお話から、夫が相手と会っているのは金曜日である可能性がきわめて高いと判断しました。そこで、<strong>調査日を金曜日に絞り、1回6時間・最大3回</strong>（調査員2名＋車両1台）で行うプランをご提案しました。1回目で証拠が揃えば残りは中止して返金する条件で、ご予算内に収まる内容です。土曜日の「休日出勤」も気になる点でしたが、まずは金曜日で結果を見て、必要があれば追加を検討するという流れにしました。</p>
 
-          <p>Aさんのお話から金曜日の可能性がきわめて高いと判断し、<strong>プランA（曜日特定型）</strong>をおすすめしました。土曜日の「休日出勤」も気になる点でしたが、まずは金曜日で結果を見て、必要があれば追加を検討するという流れにしました。</p>
-
-          <h3>お見積もりの内訳（プランA）</h3>
+          <h3>お見積もりの内訳</h3>
           <div class="scrollable-table" data-cocoon="表＋追加CSS（合計行）">
             <table class="std">
               <thead><tr><th>項目</th><th>内容</th><th>金額（税込）</th></tr></thead>
@@ -785,19 +750,9 @@
           </ul>
           <div class="sticky"><b>この日の成果：</b>ラブホテルへの出入りを撮影（不貞行為の証拠・2回目）。あわせてCの氏名・勤務先を特定。</div>
 
-          <div class="gallery" data-cocoon="WordPress標準ギャラリー [gallery]">
-            <figure><div class="ph">改札前で手を<br>握り合う様子</div><figcaption>DAY1 22:52</figcaption></figure>
-            <figure><div class="ph">C宅マンション<br>エントランス入館</div><figcaption>DAY2 21:20</figcaption></figure>
-            <figure><div class="ph">C宅マンション<br>退出</div><figcaption>DAY2 00:52</figcaption></figure>
-            <figure><div class="ph">ホテル入口<br>入室時</div><figcaption>DAY3 20:28</figcaption></figure>
-            <figure><div class="ph">ホテル入口<br>退室時</div><figcaption>DAY3 23:03</figcaption></figure>
-            <figure><div class="ph">報告書 表紙</div><figcaption>報告書（全38ページ）</figcaption></figure>
-          </div>
-          <p class="note">※ 掲載用の画像は加工したイメージです。実際の報告書には、日時入りの鮮明な写真を掲載しています。</p>
-
           <div class="blank-box bb-tab bb-point">
             <p class="ttl">なぜ「2回分」の証拠が必要なのか</p>
-            <p>ラブホテルや相手の自宅に1回入っただけでは、裁判などで「たまたま」「相談に乗っていただけ」と言い逃れされるおそれがあります。<strong>時期の異なる2回以上の出入りを記録</strong>しておくと、継続的な不貞関係として認められやすくなります。今回はプランAの3日間で、2回分の証拠を押さえることができました。</p>
+            <p>ラブホテルや相手の自宅に1回入っただけでは、裁判などで「たまたま」「相談に乗っていただけ」と言い逃れされるおそれがあります。<strong>時期の異なる2回以上の出入りを記録</strong>しておくと、継続的な不貞関係として認められやすくなります。今回は金曜日3回の調査で、2回分の証拠を押さえることができました。</p>
           </div>
 
           <!-- ========== 4 ========== -->
@@ -809,12 +764,7 @@
           </div>
 
           <h3>判明した事実</h3>
-          <ul>
-            <li>夫・Bさんは、<strong>同じ会社の別部署に勤める女性C（31歳・独身）</strong>と交際していた</li>
-            <li>毎週金曜日の「飲み会」「接待」の多くは、Cとの密会だった</li>
-            <li>Cの自宅マンションでの約3時間半の滞在、ラブホテルでの約2時間半の滞在を記録</li>
-            <li>Cの氏名・住所・勤務先を特定（慰謝料請求の書面を送るために必要な情報）</li>
-          </ul>
+          <p>調査の結果、夫・Bさんは<strong>同じ会社の別部署に勤める女性C（31歳・独身）</strong>と交際しており、毎週金曜日の「飲み会」「接待」の多くはCとの密会だったことがわかりました。Cの自宅マンションでの約3時間半の滞在と、ラブホテルでの約2時間半の滞在を記録したほか、慰謝料請求の書面を送るために必要となるCの氏名・住所・勤務先も特定しています。</p>
 
           <h3>報告の場で</h3>
           <p>調査報告書は、DAY3の6日後に事務所でお渡ししました。写真をお見せする前に、「ご気分が悪くなったら、いつでも止めてくださいね」とお伝えしています。</p>
