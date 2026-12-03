@@ -12,10 +12,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   /*
-   * WordPress + Cocoon で再現することを前提にしたモックです。
-   * レイアウト・部品は Cocoon 標準機能（アピールエリア／おすすめカード／新着記事一覧／
-   * ボックスメニュー／ナビカード／アイコンリスト／FAQブロック／ウィジェット等）に対応させています。
-   * Cocoon 側で必要な追加CSSは top2/cocoon-memo.md にまとめています。
+   * WordPress + Cocoon（クラシックエディター）で再現することを前提にしたモックです。
+   * ブロックエディターは使わず、Cocoon設定／ショートコード（[new_list] [navi_list] [box_menu]）／
+   * クラシックエディターの「スタイル」（白抜きボックス・案内ボックス）／ウィジェット、
+   * テキストモードで貼るHTML＋追加CSS だけで作れる部品に限定しています。
+   * 実装手順・貼り付け用HTML・追加CSSは top2/cocoon-memo.md にまとめています。
    */
   :root {
     /* Cocoon「サイトキーカラー」に設定する色 */
@@ -185,7 +186,6 @@
     font-size: 14.5px; padding: 12px 44px; border-radius: 40px; transition: background .2s;
   }
   .btn-key:hover { background: var(--key-dark); }
-  .btn-key i { margin-left: 8px; font-size: 12px; }
 
   /* ---------- ナビカード（Cocoon：[navi_list] 大きなサムネイル） ---------- */
   .navi-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -210,30 +210,28 @@
   .box-menu .t { font-weight: 700; font-size: 14.5px; line-height: 1.5; }
   .box-menu .d { font-size: 11.5px; color: var(--text-soft); line-height: 1.6; margin-top: 4px; }
 
-  /* ---------- タグクラウド（Cocoon：タグクラウド ウィジェット/ブロック） ---------- */
-  .tagcloud { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tagcloud a {
+  /* ---------- タグへのリンク一覧（テキストモードで貼るHTML＋追加CSS） ---------- */
+  .tag-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag-links a {
     display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text); font-size: 13px;
     border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; background: #fff; transition: border-color .2s, color .2s;
   }
-  .tagcloud a i { color: var(--key); font-size: 11px; }
-  .tagcloud a .cnt { font-size: 11px; color: #fff; background: #aaa; border-radius: 10px; padding: 0 7px; line-height: 1.6; }
-  .tagcloud a:hover { border-color: var(--key); color: var(--key); }
+  .tag-links a::before { content: "#"; color: var(--key); font-weight: 700; margin-right: -2px; }
+  .tag-links a:hover { border-color: var(--key); color: var(--key); }
 
-  /* ---------- このサイトについて：白抜きボックス＋アイコンリスト（Cocoon） ---------- */
+  /* ---------- このサイトについて：白抜きボックス（スタイル）＋チェックリスト（追加CSS） ---------- */
   .about-text p { font-size: 15px; margin: 0 0 1em; }
   .blank-box { position: relative; border: 2px solid var(--key); border-radius: 8px; padding: 26px 20px 14px; margin: 34px 0 0; }
-  .blank-box .box-label { position: absolute; top: -14px; left: 16px; background: var(--key); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px; }
-  .iconlist { list-style: none; margin: 0; padding: 0; }
-  .iconlist li { position: relative; padding: 6px 0 6px 28px; font-size: 14.5px; line-height: 1.7; }
-  .iconlist li::before {
-    content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 2px; top: 7px; color: var(--key);
+  .policy-box::before { content: "掲載ポリシー"; position: absolute; top: -14px; left: 16px; background: var(--key); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px; }
+  .check-list { list-style: none; margin: 0; padding: 0; }
+  .check-list li { position: relative; padding: 6px 0 6px 28px; font-size: 14.5px; line-height: 1.7; }
+  .check-list li::before {
+    content: "✓"; position: absolute; left: 4px; top: 6px; color: var(--key); font-weight: 700;
   }
 
-  /* ---------- 探偵の窓口への導線（Cocoon：案内ボックス＋マイクロコピー＋ボタン） ---------- */
+  /* ---------- 探偵の窓口への導線（テキストモードで貼るHTML＋追加CSS） ---------- */
   .sister-cta { margin-top: 36px; border-radius: 10px; background: #fff7f5; border: 1px solid #f3cfc9; padding: 28px 28px 30px; text-align: center; }
   .sister-cta .head { font-size: 19px; font-weight: 700; margin: 0 0 8px; color: var(--text); }
-  .sister-cta .head i { color: var(--cta); margin-right: 6px; }
   .sister-cta p { font-size: 14.5px; margin: 0 auto 6px; max-width: 34em; }
   .sister-cta .disclose { font-size: 12px; color: var(--text-soft); }
   .micro-copy { font-size: 13px; font-weight: 700; color: var(--cta); margin: 18px 0 8px; }
@@ -242,19 +240,23 @@
     font-size: 16px; padding: 15px 20px; border-radius: 8px; box-shadow: 0 5px 0 var(--cta-shadow); transition: transform .15s, box-shadow .15s;
   }
   .btn-cta:hover { transform: translateY(3px); box-shadow: 0 2px 0 var(--cta-shadow); }
-  .btn-cta i { margin-left: 8px; font-size: 13px; }
   @media (max-width: 600px) { .sister-cta { padding: 22px 16px 26px; } }
 
-  /* ---------- FAQ（Cocoon：FAQブロック） ---------- */
-  .faq-box { border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; }
-  .faq-q, .faq-a { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; }
-  .faq-q { font-weight: 700; font-size: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
-  .faq-a { font-size: 14.5px; color: var(--text-soft); padding-top: 10px; }
-  .faq-q .lb, .faq-a .lb { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 700; color: #fff; line-height: 1; }
-  .faq-q .lb { background: var(--key); }
-  .faq-a .lb { background: var(--sub); }
-  .faq-q span:last-child, .faq-a div { padding-top: 2px; }
-  .faq-a p { margin: 0; }
+  /* ---------- FAQ（テキストモードで貼る details 要素＋追加CSS） ---------- */
+  .faq details { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; background: #fff; }
+  .faq summary {
+    list-style: none; cursor: pointer; position: relative; padding: 15px 46px 15px 56px; font-weight: 700; font-size: 15px; line-height: 1.6;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::before, .faq details p::before {
+    position: absolute; left: 16px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 13px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  .faq summary::before { content: "Q"; top: 13px; background: var(--key); }
+  .faq summary::after { content: "+"; position: absolute; right: 18px; top: 11px; font-size: 22px; font-weight: 400; color: #999; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { position: relative; margin: 0 16px; padding: 14px 4px 16px 40px; border-top: 1px dashed var(--line); font-size: 14.5px; color: var(--text-soft); }
+  .faq details p::before { content: "A"; left: 0; top: 13px; background: var(--sub); }
 
   /* ========== サイドバー（Cocoon：ウィジェット） ========== */
   .sidebar { display: grid; gap: 20px; min-width: 0; }
@@ -398,11 +400,11 @@
   <div class="wrap content-in">
 
     <!-- ===== メインカラム（固定ページをフロントページに設定） ===== -->
-    <main class="main" data-cocoon="固定ページ（ブロックエディタ）">
+    <main class="main" data-cocoon="固定ページ（クラシックエディター）">
 
       <!-- 新着の事例 -->
       <h2 id="new">新着の事例<small>NEW FILES</small></h2>
-      <div class="entry-cards" data-cocoon="新着記事ブロック [new_list]">
+      <div class="entry-cards" data-cocoon="ショートコード [new_list]">
         <a href="../tantei-note-sample.html" class="entry-card">
           <div class="thumb"><span class="cat-label">浮気・不倫調査</span><div class="img ph-012"></div><span class="img-note">※イメージ</span></div>
           <div class="title">「残業が増えた夫」――3日間の調査で判明した、職場の同僚女性との関係</div>
@@ -440,11 +442,11 @@
           <div class="meta"><i class="fa-regular fa-clock"></i>2026.10.24</div>
         </a>
       </div>
-      <div class="center-btn"><a href="../tantei-note-sample.html" class="btn-key">事例一覧を見る<i class="fa-solid fa-chevron-right"></i></a></div>
+      <div class="center-btn"><a href="../tantei-note-sample.html" class="btn-key">事例一覧を見る</a></div>
 
       <!-- 編集部のおすすめ -->
       <h2 id="pickup">編集部のおすすめ<small>PICK UP</small></h2>
-      <div class="navi-cards" data-cocoon="ナビカード [navi_list]">
+      <div class="navi-cards" data-cocoon="ショートコード [navi_list]（ナビカード）">
         <a href="../tantei-note-sample.html" class="navi-card">
           <span class="ribbon">PICK UP</span>
           <div class="img ph-tea"></div>
@@ -466,7 +468,7 @@
       <!-- 結末から探す -->
       <h2 id="outcome">結末から探す<small>AFTER THE INVESTIGATION</small></h2>
       <p class="lead">調査で事実がわかったあと、依頼者はどんな道を選んだのか。その後までを記録しています。</p>
-      <div class="box-menus" data-cocoon="ボックスメニュー [box_menu]">
+      <div class="box-menus" data-cocoon="ショートコード [box_menu]（ボックスメニュー）">
         <a href="../tantei-note-sample.html" class="box-menu"><span class="icon"><i class="fa-solid fa-handshake"></i></span><span class="t">関係を再構築した</span><span class="d">21件の事例</span></a>
         <a href="../tantei-note-sample.html" class="box-menu"><span class="icon"><i class="fa-solid fa-person-walking-arrow-right"></i></span><span class="t">離婚した</span><span class="d">17件の事例</span></a>
         <a href="../tantei-note-sample.html" class="box-menu"><span class="icon"><i class="fa-solid fa-scale-balanced"></i></span><span class="t">慰謝料を請求した</span><span class="d">24件の事例</span></a>
@@ -474,14 +476,14 @@
       </div>
 
       <h3>その他の結末・費用から探す</h3>
-      <div class="tagcloud" data-cocoon="タグクラウド ブロック">
-        <a href="../tantei-note-sample.html"><i class="fa-solid fa-tag"></i>親権・養育費を取り決めた<span class="cnt">6</span></a>
-        <a href="../tantei-note-sample.html"><i class="fa-solid fa-tag"></i>婚約を解消した<span class="cnt">4</span></a>
-        <a href="../tantei-note-sample.html"><i class="fa-solid fa-tag"></i>熟年離婚<span class="cnt">3</span></a>
-        <a href="../tantei-note-sample.html"><i class="fa-solid fa-tag"></i>費用〜20万円<span class="cnt">11</span></a>
-        <a href="../tantei-note-sample.html"><i class="fa-solid fa-tag"></i>費用20〜40万円<span class="cnt">23</span></a>
-        <a href="../tantei-note-sample.html"><i class="fa-solid fa-tag"></i>費用40〜70万円<span class="cnt">14</span></a>
-        <a href="../tantei-note-sample.html"><i class="fa-solid fa-tag"></i>費用70万円以上<span class="cnt">6</span></a>
+      <div class="tag-links" data-cocoon="HTML（テキストモード）＋追加CSS">
+        <a href="../tantei-note-sample.html">親権・養育費を取り決めた</a>
+        <a href="../tantei-note-sample.html">婚約を解消した</a>
+        <a href="../tantei-note-sample.html">熟年離婚</a>
+        <a href="../tantei-note-sample.html">費用〜20万円</a>
+        <a href="../tantei-note-sample.html">費用20〜40万円</a>
+        <a href="../tantei-note-sample.html">費用40〜70万円</a>
+        <a href="../tantei-note-sample.html">費用70万円以上</a>
       </div>
 
       <!-- このサイトについて -->
@@ -490,9 +492,8 @@
         <p>探偵に調査を依頼する方の多くは、「本当に頼んでいいのか」「頼んだらどうなるのか」がわからないまま、一人で悩み続けています。</p>
         <p>「探偵実話」は、株式会社○○が運営する探偵の事例メディアです。提携する探偵社から実際に受けたご依頼の記録を寄稿していただき、編集部が内容を確認・編集して掲載しています。</p>
       </div>
-      <div class="blank-box" data-cocoon="白抜きボックス＋アイコンリスト">
-        <span class="box-label">掲載ポリシー</span>
-        <ul class="iconlist">
+      <div class="blank-box policy-box" data-cocoon="スタイル「白抜きボックス」＋リスト（追加CSS）">
+        <ul class="check-list">
           <li>掲載しているのは、提携探偵社が実際に受けたご依頼の記録です</li>
           <li>寄稿は、探偵業の届出を行っている探偵社に限り、編集部が届出を確認しています</li>
           <li>掲載にあたっては、探偵社を通じてご依頼者様の同意をいただいています</li>
@@ -501,37 +502,37 @@
         </ul>
       </div>
 
-      <div class="sister-cta" data-cocoon="案内ボックス＋マイクロコピー＋ボタン">
-        <p class="head"><i class="fa-solid fa-circle-question"></i>どの探偵社に相談すればいいか迷ったら</p>
+      <div class="sister-cta" data-cocoon="HTML（テキストモード）＋追加CSS">
+        <p class="head">どの探偵社に相談すればいいか迷ったら</p>
         <p>当社の探偵紹介サービス「探偵の窓口」で、ご相談内容をうかがい、状況や予算に合った探偵社をご紹介します。</p>
         <p class="disclose">※ 事例を寄稿している探偵社は「探偵の窓口」の提携先です。</p>
         <p class="micro-copy">＼ 相談無料・匿名OK ／</p>
-        <a href="https://tantei-mado.jp/" class="btn-cta">探偵の窓口で相談する<i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <a href="https://tantei-mado.jp/" class="btn-cta">探偵の窓口で相談する</a>
       </div>
 
       <!-- よくある質問 -->
       <h2 id="faq">よくある質問<small>Q &amp; A</small></h2>
-      <div data-cocoon="FAQブロック">
-        <div class="faq-box">
-          <div class="faq-q"><span class="lb">Q</span><span>掲載されている事例は本当にあった話ですか？</span></div>
-          <div class="faq-a"><span class="lb">A</span><div><p>はい。すべて提携探偵社が実際に受けたご依頼をもとにしています。ただし、ご依頼者様や関係者、探偵社が特定されないよう、地名・職業・年齢・日時などの一部を変更しています。</p></div></div>
-        </div>
-        <div class="faq-box">
-          <div class="faq-q"><span class="lb">Q</span><span>記事に出てくる調査費用は、どの探偵社でも同じですか？</span></div>
-          <div class="faq-a"><span class="lb">A</span><div><p>いいえ。掲載している費用は、その事例を寄稿した探偵社の実例です。料金体系や調査の進め方は探偵社によって異なるため、目安としてご覧ください。</p></div></div>
-        </div>
-        <div class="faq-box">
-          <div class="faq-q"><span class="lb">Q</span><span>「浮気はなかった」事例も掲載しているのはなぜですか？</span></div>
-          <div class="faq-a"><span class="lb">A</span><div><p>調査の結果、疑いが晴れるケースも少なくありません。調査が必ずしも「浮気の証拠を探すため」だけのものではないことを知っていただくため、こうした事例も掲載しています。</p></div></div>
-        </div>
-        <div class="faq-box">
-          <div class="faq-q"><span class="lb">Q</span><span>探偵実話に調査を依頼できますか？</span></div>
-          <div class="faq-a"><span class="lb">A</span><div><p>探偵実話は事例メディアで、探偵社ではないため、調査のご依頼は直接お受けしていません。調査をご検討の方は、当社が運営する探偵紹介サービス<a href="https://tantei-mado.jp/">「探偵の窓口」</a>をご利用ください。</p></div></div>
-        </div>
-        <div class="faq-box">
-          <div class="faq-q"><span class="lb">Q</span><span>探偵実話と「探偵の窓口」はどういう関係ですか？</span></div>
-          <div class="faq-a"><span class="lb">A</span><div><p>どちらも株式会社○○が運営しています。探偵実話に事例を寄稿している探偵社は、「探偵の窓口」の提携先です。</p></div></div>
-        </div>
+      <div class="faq" data-cocoon="HTML（details）＋追加CSS">
+        <details open>
+          <summary>掲載されている事例は本当にあった話ですか？</summary>
+          <p>はい。すべて提携探偵社が実際に受けたご依頼をもとにしています。ただし、ご依頼者様や関係者、探偵社が特定されないよう、地名・職業・年齢・日時などの一部を変更しています。</p>
+        </details>
+        <details>
+          <summary>記事に出てくる調査費用は、どの探偵社でも同じですか？</summary>
+          <p>いいえ。掲載している費用は、その事例を寄稿した探偵社の実例です。料金体系や調査の進め方は探偵社によって異なるため、目安としてご覧ください。</p>
+        </details>
+        <details>
+          <summary>「浮気はなかった」事例も掲載しているのはなぜですか？</summary>
+          <p>調査の結果、疑いが晴れるケースも少なくありません。調査が必ずしも「浮気の証拠を探すため」だけのものではないことを知っていただくため、こうした事例も掲載しています。</p>
+        </details>
+        <details>
+          <summary>探偵実話に調査を依頼できますか？</summary>
+          <p>探偵実話は事例メディアで、探偵社ではないため、調査のご依頼は直接お受けしていません。調査をご検討の方は、当社が運営する探偵紹介サービス<a href="https://tantei-mado.jp/">「探偵の窓口」</a>をご利用ください。</p>
+        </details>
+        <details>
+          <summary>探偵実話と「探偵の窓口」はどういう関係ですか？</summary>
+          <p>どちらも株式会社○○が運営しています。探偵実話に事例を寄稿している探偵社は、「探偵の窓口」の提携先です。</p>
+        </details>
       </div>
     </main>
 
