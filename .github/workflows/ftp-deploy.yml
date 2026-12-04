@@ -2,7 +2,7 @@ name: Deploy via FTP
 
 on:
   push:
-    branches: [ ftp-deploy ]     # 自動：mainにpushされたら実行
+    branches: [ main ]     # 自動：mainにpushされたら実行
   workflow_dispatch:       # 手動：Actions画面のボタンから実行
 
 jobs:
