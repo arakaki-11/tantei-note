@@ -38,7 +38,11 @@
     --font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* スマホでの横スクロール防止：はみ出した要素があってもページ全体が横に動かないようにする
+     （overflow-x: hidden は position: sticky を壊すため body は clip を使用） */
+  html { overflow-x: hidden; }
+  body { overflow-x: clip; overflow-wrap: break-word; }
   body {
     margin: 0; font-family: var(--font); color: var(--text); background: var(--bg);
     font-size: 16px; line-height: 1.8; -webkit-font-smoothing: antialiased;
