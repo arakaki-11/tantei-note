@@ -1,0 +1,29 @@
+name: Deploy via FTP
+
+on:
+  push:
+    branches: [ main ]     # 自動：mainにpushされたら実行
+  workflow_dispatch:       # 手動：Actions画面のボタンから実行
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get latest code
+        uses: actions/checkout@v5
+
+      - name: Sync files
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          # dry-run: true
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps        # FTPSを使う場合
+          # local-dir: ./public/  # 特定のフォルダだけ送る場合
+          # server-dir: ./www/    # アップロード先のフォルダ
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            
