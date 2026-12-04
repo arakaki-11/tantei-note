@@ -265,7 +265,8 @@
   .faq details p::before { content: "A"; left: 0; top: 13px; background: var(--sub); }
 
   /* ========== サイドバー（Cocoon：ウィジェット） ========== */
-  .sidebar { display: grid; gap: 20px; min-width: 0; }
+  .sidebar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
+  .sidebar > * { min-width: 0; } /* iOS Safari でウィジェットが画面幅を超えて広がるのを防ぐ */
   .widget { background: var(--card); border-radius: 8px; padding: 20px 18px; }
   .widget-title { font-size: 15px; font-weight: 700; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--key); display: flex; align-items: center; gap: 8px; }
   .widget-title i { color: var(--key); font-size: 14px; }
@@ -277,8 +278,8 @@
   .profile .name { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
   .profile p { font-size: 13px; text-align: left; margin: 0 0 12px; color: var(--text-soft); line-height: 1.75; }
   .profile a { font-size: 13px; font-weight: 700; color: var(--key); text-decoration: none; }
-  .rank-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .rank-list a { display: grid; grid-template-columns: 96px 1fr; gap: 10px; text-decoration: none; color: var(--text); align-items: start; }
+  .rank-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .rank-list a { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; text-decoration: none; color: var(--text); align-items: start; }
   .rank-list .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; }
   .rank-list .thumb .img { position: absolute; inset: 0; }
   .rank-list .no { position: absolute; top: 0; left: 0; z-index: 2; width: 22px; height: 22px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: #888; }
