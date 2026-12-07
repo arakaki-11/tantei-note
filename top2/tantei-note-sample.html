@@ -397,8 +397,13 @@
 
   /* Cocoon：目次（自動挿入） */
   .toc { border: 1px solid var(--line); border-radius: 8px; background: #fafafa; padding: 18px 24px 16px; margin: 0 0 40px; font-size: 14.5px; }
-  .toc-title { text-align: center; font-weight: 700; margin-bottom: 8px; }
-  .toc-title small { font-weight: 400; font-size: 12px; margin-left: 6px; color: var(--sub); }
+  .toc-title { display: block; text-align: center; font-weight: 700; cursor: pointer; }
+  .toc-title::after { content: "[表示]"; font-weight: 400; font-size: 12px; margin-left: 6px; color: var(--sub); }
+  .toc-title:hover::after { color: var(--key); }
+  .toc-checkbox { display: none; } /* Cocoon：目次の開閉（デフォルトは閉じる） */
+  .toc-content { display: none; margin-top: 8px; }
+  .toc-checkbox:checked ~ .toc-content { display: block; }
+  .toc-checkbox:checked ~ .toc-title::after { content: "[非表示]"; }
   .toc ol { margin: 0; padding-left: 1.5em; }
   .toc li { margin: 4px 0; }
   .toc a { color: var(--text); text-decoration: none; }
@@ -532,11 +537,6 @@
   @media (max-width: 420px) { .related-cards { grid-template-columns: 1fr; } }
   .related-cards .entry-card .title { font-size: 14px; margin: 10px 0 4px; }
 
-  /* サイドバー：目次ウィジェット（追従） */
-  .toc-widget ol { margin: 0; padding-left: 1.4em; font-size: 13.5px; }
-  .toc-widget li { margin: 6px 0; line-height: 1.6; }
-  .toc-widget a { color: var(--text); text-decoration: none; }
-  .toc-widget a:hover { color: var(--key); }
   .side-sister { display: block; text-decoration: none; text-align: center; border-radius: 8px; padding: 18px 14px; color: #fff; background: linear-gradient(150deg, #e4473c 0%, #b8263a 100%); }
   .side-sister .s { font-size: 12px; }
   .side-sister .m { font-size: 20px; font-weight: 700; letter-spacing: .1em; margin: 2px 0 10px; }
@@ -611,7 +611,9 @@
           </div>
 
           <div class="toc" data-cocoon="目次（自動挿入・設定のみ）">
-            <div class="toc-title">目次<small>[非表示]</small></div>
+            <input type="checkbox" class="toc-checkbox" id="toc-checkbox-1">
+            <label class="toc-title" for="toc-checkbox-1">目次</label>
+            <div class="toc-content">
             <ol>
               <li><a href="#consult">ご相談内容 ― 依頼者の状況</a></li>
               <li><a href="#proposal">ご提案した調査プランと費用</a></li>
@@ -620,6 +622,7 @@
               <li><a href="#after">その後 ― 依頼者が選んだ道</a></li>
               <li><a href="#comment">担当調査員のコメント</a></li>
             </ol>
+            </div>
           </div>
 
           <!-- ========== 1 ========== -->
@@ -861,6 +864,8 @@
           <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">1</span><span class="img ph-012"></span></span><span class="t">「残業が増えた夫」――3日間の調査で判明した、職場の同僚女性との関係</span></a></li>
           <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">2</span><span class="img ph-tea"></span></span><span class="t">調査の結果「浮気なし」。それでも依頼してよかったと語る理由</span></a></li>
           <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">3</span><span class="img ph-house"></span></span><span class="t">単身赴任中の夫に、現地で"もう一つの家庭"があった</span></a></li>
+          <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">4</span><span class="img ph-window"></span></span><span class="t">40年連れ添った夫の浮気。熟年離婚を決意するまで</span></a></li>
+          <li><a href="tantei-note-sample.html"><span class="thumb"><span class="no">5</span><span class="img ph-ring"></span></span><span class="t">婚約者の「年収」と「離婚歴」――結婚前調査で見えた本当の姿</span></a></li>
         </ol>
       </div>
 
@@ -868,9 +873,9 @@
         <h3 class="widget-title"><i class="fa-solid fa-folder-open"></i>調査の種類</h3>
         <ul class="cat-list">
           <li><a href="./#new"><span>浮気・不倫調査</span><span class="cnt">(48)</span></a></li>
-          <li><a href="./#new"><span>婚約者・恋人の素行調査</span><span class="cnt">(9)</span></a></li>
+          <li><a href="./#new"><span>素行調査</span><span class="cnt">(9)</span></a></li>
           <li><a href="./#new"><span>結婚前調査</span><span class="cnt">(7)</span></a></li>
-          <li><a href="./#new"><span>人探し・所在調査</span><span class="cnt">(9)</span></a></li>
+          <li><a href="./#new"><span>人探し</span><span class="cnt">(9)</span></a></li>
         </ul>
       </div>
 
@@ -892,19 +897,6 @@
         </a>
       </div>
 
-      <div class="widget-sticky" data-cocoon="目次ウィジェット（追従）">
-        <div class="widget toc-widget">
-          <h3 class="widget-title"><i class="fa-solid fa-list-ol"></i>目次</h3>
-          <ol>
-            <li><a href="#consult">ご相談内容 ― 依頼者の状況</a></li>
-            <li><a href="#proposal">ご提案した調査プランと費用</a></li>
-            <li><a href="#investigation">実際の調査記録</a></li>
-            <li><a href="#result">調査結果</a></li>
-            <li><a href="#after">その後 ― 依頼者が選んだ道</a></li>
-            <li><a href="#comment">担当調査員のコメント</a></li>
-          </ol>
-        </div>
-      </div>
     </aside>
 
   </div>
