@@ -451,8 +451,7 @@
     position: absolute; top: -30px; left: -2px; height: 30px; padding: 0 14px; line-height: 30px;
     background: var(--sub); color: #fff; font-size: 13px; font-weight: 700; border-radius: 6px 6px 0 0;
   }
-  .blank-box.bb-point::before { content: "\f0eb  ポイント"; font-family: "Font Awesome 6 Free", var(--font); font-weight: 900; }
-  .blank-box.bb-tab .ttl { font-weight: 700; margin: 0 0 6px; color: var(--sub); }
+  .blank-box.bb-point::before { content: "\f0eb  " attr(data-label); font-family: "Font Awesome 6 Free", var(--font); font-weight: 900; }
   .blank-box.bb-tab ul { margin-bottom: 8px; }
   .blank-box.bb-tab p { margin-bottom: 8px; }
 
@@ -673,8 +672,7 @@
             <li>離婚するかどうかは未定。ただし<strong>どちらを選んでも困らない証拠</strong>は押さえておきたい</li>
           </ol>
 
-          <div class="blank-box bb-tab bb-point" data-cocoon="スタイル「タブボックス（ポイント）」">
-            <p class="ttl">探偵の見立て</p>
+          <div class="blank-box bb-tab bb-point" data-label="探偵の見立て" data-cocoon="スタイル「タブボックス（ポイント）」">
             <p>「金曜日に限って深夜帰宅」「心当たりのない2名分の飲食」「シャワー」――この3つが揃うケースでは、特定の曜日に決まった相手と会っている可能性が高いと考えられます。行動パターンに規則性があるため、<strong>調査日を絞り込むことで費用を抑えられる</strong>と判断しました。</p>
           </div>
 
@@ -700,8 +698,7 @@
           </div>
           <p class="note">※ 延長が発生した場合は1名1時間あたり7,500円。延長は必ず依頼者様に電話またはメッセージで確認してから行います。<br>※ 料金体系は探偵社によって異なります。上記は提携探偵社Aの一例です。</p>
 
-          <div class="blank-box bb-tab bb-point" data-cocoon="スタイル「タブボックス（ポイント）」">
-            <p class="ttl">契約前にお伝えしたこと</p>
+          <div class="blank-box bb-tab bb-point" data-label="契約前にお伝えしたこと" data-cocoon="スタイル「タブボックス（ポイント）」">
             <ul>
               <li>調査期間中は、夫に問い詰める・スマホを見るなど<strong>「疑っているそぶり」を見せない</strong>こと</li>
               <li>夫の予定が変わりそうな情報（飲み会の連絡、出張など）は、わかった時点で担当者へ連絡すること</li>
@@ -734,8 +731,7 @@
           <p>2人が出てきたのは23時3分。駅で何事もなかったかのように別れていきました。</p>
           <div class="sticky"><b>この日の成果：</b>ラブホテルへの出入りを撮影（不貞行為の証拠・2回目）。あわせてCの氏名・勤務先を特定。</div>
 
-          <div class="blank-box bb-tab bb-point">
-            <p class="ttl">なぜ「2回分」の証拠が必要なのか</p>
+          <div class="blank-box bb-tab bb-point" data-label="なぜ「2回分」の証拠が必要なのか">
             <p>ラブホテルや相手の自宅に1回入っただけでは、裁判などで「たまたま」「相談に乗っていただけ」と言い逃れされるおそれがあります。<strong>時期の異なる2回以上の出入りを記録</strong>しておくと、継続的な不貞関係として認められやすくなります。今回は金曜日3回の調査で、2回分の証拠を押さえることができました。</p>
           </div>
 
