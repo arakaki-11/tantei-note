@@ -451,8 +451,7 @@
     position: absolute; top: -30px; left: -2px; height: 30px; padding: 0 14px; line-height: 30px;
     background: var(--sub); color: #fff; font-size: 13px; font-weight: 700; border-radius: 6px 6px 0 0;
   }
-  .blank-box.bb-point::before { content: "\f0eb  ポイント"; font-family: "Font Awesome 6 Free", var(--font); font-weight: 900; }
-  .blank-box.bb-tab .ttl { font-weight: 700; margin: 0 0 6px; color: var(--sub); }
+  .blank-box.bb-point::before { content: "\f0eb  " attr(data-label); font-family: "Font Awesome 6 Free", var(--font); font-weight: 900; }
   .blank-box.bb-tab ul { margin-bottom: 8px; }
   .blank-box.bb-tab p { margin-bottom: 8px; }
 
@@ -495,10 +494,6 @@
   .entry-content .step-list strong { display: block; }
   .entry-content .step-list .when { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--key); background: var(--key-soft); padding: 0 8px; border-radius: 3px; margin-bottom: 2px; }
 
-  /* 1年後の現在（白抜きボックス＋ラベル：追加CSS） */
-  .now-box { position: relative; border: 2px solid var(--key); border-radius: 8px; padding: 26px 20px 6px; margin: 36px 0 10px; }
-  .now-box::before { content: "NOW ― 1年後の現在"; position: absolute; top: -14px; left: 16px; background: var(--key); color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px; }
-  .now-box .speech-wrap { margin: 16px 0 20px; }
 
   /* 探偵の窓口への導線（トップと共通の追加CSS） */
   .sister-cta .btn-cta { color: #fff; }
@@ -600,7 +595,7 @@
 
         <div class="entry-content">
           <!-- ▼ ここから本文（クラシックエディターで入力する範囲） -->
-          <p>結婚11年目。半年ほど前から急に増えた残業と休日出勤。「疑いたくないけれど、もう自分では抱えきれない」。そうおっしゃって来所された30代女性のご依頼を、相談から1年後の現在まで記録しました。</p>
+          <p>結婚11年目。半年ほど前から急に増えた残業と休日出勤。「疑いたくないけれど、もう自分では抱えきれない」。そうおっしゃって来所された30代女性のご依頼を、相談からその後の歩みまで記録しました。</p>
 
           <div class="memo-box" data-cocoon="スタイル「補足情報（メモ）」">
             <p>本記事は、提携探偵社A（主任調査員）から寄稿された事例を、探偵実話編集部が編集して掲載しています。ご依頼者様の同意を得て掲載しています。プライバシー保護のため、地名・職業・日時などの一部を変更しています。</p>
@@ -623,7 +618,7 @@
               <li><a href="#proposal">ご提案した調査プランと費用</a></li>
               <li><a href="#investigation">実際の調査記録</a></li>
               <li><a href="#result">調査結果</a></li>
-              <li><a href="#after">その後 ― 依頼者が選んだ道と現在</a></li>
+              <li><a href="#after">その後 ― 依頼者が選んだ道</a></li>
               <li><a href="#comment">担当調査員のコメント</a></li>
             </ol>
           </div>
@@ -677,8 +672,7 @@
             <li>離婚するかどうかは未定。ただし<strong>どちらを選んでも困らない証拠</strong>は押さえておきたい</li>
           </ol>
 
-          <div class="blank-box bb-tab bb-point" data-cocoon="スタイル「タブボックス（ポイント）」">
-            <p class="ttl">探偵の見立て</p>
+          <div class="blank-box bb-tab bb-point" data-label="探偵の見立て" data-cocoon="スタイル「タブボックス（ポイント）」">
             <p>「金曜日に限って深夜帰宅」「心当たりのない2名分の飲食」「シャワー」――この3つが揃うケースでは、特定の曜日に決まった相手と会っている可能性が高いと考えられます。行動パターンに規則性があるため、<strong>調査日を絞り込むことで費用を抑えられる</strong>と判断しました。</p>
           </div>
 
@@ -704,8 +698,7 @@
           </div>
           <p class="note">※ 延長が発生した場合は1名1時間あたり7,500円。延長は必ず依頼者様に電話またはメッセージで確認してから行います。<br>※ 料金体系は探偵社によって異なります。上記は提携探偵社Aの一例です。</p>
 
-          <div class="blank-box bb-tab bb-point" data-cocoon="スタイル「タブボックス（ポイント）」">
-            <p class="ttl">契約前にお伝えしたこと</p>
+          <div class="blank-box bb-tab bb-point" data-label="契約前にお伝えしたこと" data-cocoon="スタイル「タブボックス（ポイント）」">
             <ul>
               <li>調査期間中は、夫に問い詰める・スマホを見るなど<strong>「疑っているそぶり」を見せない</strong>こと</li>
               <li>夫の予定が変わりそうな情報（飲み会の連絡、出張など）は、わかった時点で担当者へ連絡すること</li>
@@ -738,8 +731,7 @@
           <p>2人が出てきたのは23時3分。駅で何事もなかったかのように別れていきました。</p>
           <div class="sticky"><b>この日の成果：</b>ラブホテルへの出入りを撮影（不貞行為の証拠・2回目）。あわせてCの氏名・勤務先を特定。</div>
 
-          <div class="blank-box bb-tab bb-point">
-            <p class="ttl">なぜ「2回分」の証拠が必要なのか</p>
+          <div class="blank-box bb-tab bb-point" data-label="なぜ「2回分」の証拠が必要なのか">
             <p>ラブホテルや相手の自宅に1回入っただけでは、裁判などで「たまたま」「相談に乗っていただけ」と言い逃れされるおそれがあります。<strong>時期の異なる2回以上の出入りを記録</strong>しておくと、継続的な不貞関係として認められやすくなります。今回は金曜日3回の調査で、2回分の証拠を押さえることができました。</p>
           </div>
 
@@ -763,7 +755,7 @@
           <p>実費の清算後、お支払いの総額はお見積もりどおりの<strong>297,000円</strong>でした（延長30分の15,000円は、実費が見込みより少なかった分と相殺）。</p>
 
           <!-- ========== 5 ========== -->
-          <h2 id="after">その後 ― 依頼者が選んだ道と現在</h2>
+          <h2 id="after">その後 ― 依頼者が選んだ道</h2>
           <p>報告書を受け取ったあと、Aさんがどのように動かれたのかを時系列でご紹介します。</p>
           <ol class="step-list" data-cocoon="リスト＋追加CSS（ステップ）">
             <li><span class="when">報告から1週間後</span><strong>弁護士への相談</strong>提携探偵社Aが提携している、男女問題に強い弁護士をご紹介しました。報告書をもとに「離婚する場合」「再構築する場合」それぞれの選択肢と、慰謝料の相場について説明を受けられました。</li>
@@ -773,15 +765,6 @@
             <li><span class="when">報告から4か月後</span><strong>相手女性の異動</strong>Cが会社の別拠点へ異動となり、夫と職場で顔を合わせることはなくなりました（会社側に不倫の事実は伝えていません）。</li>
           </ol>
           <p class="note">※ 弁護士費用（着手金・成功報酬）は約40万円で、慰謝料の中から支払われたそうです。</p>
-
-          <div class="now-box" data-cocoon="スタイル「白抜きボックス」＋ラベル（追加CSS）">
-            <p>ご依頼から約1年が経った先日、Aさんからお便りをいただきました。</p>
-            <p>夫婦で月に1回、夫婦カウンセリングに通っていること。夫は金曜日も20時までには帰宅し、週末は子どもたちのサッカーの送り迎えを担当していること。「まだ完全に許せたわけではないけれど、前よりも夫婦で話す時間は増えた」と綴られていました。</p>
-            <div class="speech-wrap sbp-l">
-              <div class="speech-person"><div class="speech-icon client"><i class="fa-solid fa-user"></i></div><div class="speech-name">ご依頼者<br>Aさん</div></div>
-              <div class="speech-balloon"><p>あのとき一人で問い詰めていたら、きっとはぐらかされて、もっと苦しんでいたと思います。証拠があったから、私が主導権を持って“これからどうするか”を決められました。同じように悩んでいる方には、まず相談だけでもしてみてほしいです。</p></div>
-            </div>
-          </div>
 
           <!-- ========== 調査員コメント ========== -->
           <h2 id="comment">担当調査員のコメント</h2>
@@ -918,7 +901,7 @@
             <li><a href="#proposal">ご提案した調査プランと費用</a></li>
             <li><a href="#investigation">実際の調査記録</a></li>
             <li><a href="#result">調査結果</a></li>
-            <li><a href="#after">その後 ― 依頼者が選んだ道と現在</a></li>
+            <li><a href="#after">その後 ― 依頼者が選んだ道</a></li>
             <li><a href="#comment">担当調査員のコメント</a></li>
           </ol>
         </div>
