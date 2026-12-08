@@ -216,15 +216,6 @@
   .box-menu .t { font-weight: 700; font-size: 14.5px; line-height: 1.5; }
   .box-menu .d { font-size: 11.5px; color: var(--text-soft); line-height: 1.6; margin-top: 4px; }
 
-  /* ---------- タグへのリンク一覧（テキストモードで貼るHTML＋追加CSS） ---------- */
-  .tag-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag-links a {
-    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text); font-size: 13px;
-    border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; background: #fff; transition: border-color .2s, color .2s;
-  }
-  .tag-links a::before { content: "#"; color: var(--key); font-weight: 700; margin-right: -2px; }
-  .tag-links a:hover { border-color: var(--key); color: var(--key); }
-
   /* ---------- このサイトについて：白抜きボックス（スタイル）＋チェックリスト（追加CSS） ---------- */
   .about-text p { font-size: 15px; margin: 0 0 1em; }
   .blank-box { position: relative; border: 2px solid var(--key); border-radius: 8px; padding: 26px 20px 14px; margin: 34px 0 0; }
@@ -292,6 +283,10 @@
   .cat-list li a { display: flex; justify-content: space-between; align-items: center; padding: 9px 4px; border-bottom: 1px dashed var(--line); text-decoration: none; color: var(--text); font-size: 14px; }
   .cat-list li a::before { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 10px; color: var(--key); margin-right: 8px; }
   .cat-list li a span:first-child { flex: 1; }
+  .cat-list li a span:only-child { line-height: 1.6; }
+  .widget-more { display: block; text-align: right; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--key); text-decoration: none; }
+  .widget-more i { margin-left: 6px; }
+  .widget-more:hover { text-decoration: underline; }
   .cat-list li a .cnt { font-size: 12px; color: #999; }
   .cat-list li a:hover { color: var(--key); }
   .sister-banner { /* 実装時はバナー画像1枚に置き換え */
@@ -508,8 +503,6 @@
   .entry-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 24px; }
   .entry-tags a { font-size: 12.5px; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; }
   .entry-tags a.cat { background: var(--key); border-color: var(--key); color: #fff; }
-  .entry-tags a:not(.cat)::before { content: "#"; color: var(--key); font-weight: 700; margin-right: 3px; }
-  .entry-tags a:hover:not(.cat) { border-color: var(--key); color: var(--key); }
   .share { margin: 0 0 32px; }
   .share-title { text-align: center; font-size: 13px; color: #777; margin-bottom: 8px; }
   .share-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -793,11 +786,6 @@
         <footer>
           <div class="entry-tags" data-cocoon="カテゴリー・タグ（設定のみ）">
             <a href="./#new" class="cat">浮気・不倫調査</a>
-            <a href="./#outcome">夫の浮気</a>
-            <a href="./#outcome">職場不倫</a>
-            <a href="./#outcome">慰謝料を請求した</a>
-            <a href="./#outcome">関係を再構築した</a>
-            <a href="./#outcome">費用20〜40万円</a>
           </div>
 
           <div class="share" data-cocoon="SNSシェアボタン（設定のみ）">
@@ -880,13 +868,15 @@
       </div>
 
       <div class="widget" data-cocoon="ナビメニュー ウィジェット">
-        <h3 class="widget-title"><i class="fa-solid fa-signs-post"></i>結末から探す</h3>
+        <h3 class="widget-title"><i class="fa-solid fa-book-open"></i>お役立ちコラム</h3>
         <ul class="cat-list">
-          <li><a href="./#outcome"><span>関係を再構築した</span></a></li>
-          <li><a href="./#outcome"><span>離婚した</span></a></li>
-          <li><a href="./#outcome"><span>慰謝料を請求した</span></a></li>
-          <li><a href="./#outcome"><span>浮気はなかった</span></a></li>
+          <li><a href="#"><span>自力の浮気調査が裁判で"逆効果"になる5つのパターン</span></a></li>
+          <li><a href="#"><span>慰謝料請求で「足りる証拠」と「足りない証拠」</span></a></li>
+          <li><a href="#"><span>浮気の証拠をつかんだ直後にやってはいけない3つのこと</span></a></li>
+          <li><a href="#"><span>新居に入る前の15分チェック</span></a></li>
+          <li><a href="#"><span>契約してはいけない探偵事務所の特徴</span></a></li>
         </ul>
+        <a href="#" class="widget-more">お役立ちコラム一覧へ<i class="fa-solid fa-angle-right"></i></a>
       </div>
 
       <div data-cocoon="カスタムHTML（バナー）">
