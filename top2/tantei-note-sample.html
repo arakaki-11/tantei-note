@@ -292,6 +292,10 @@
   .cat-list li a { display: flex; justify-content: space-between; align-items: center; padding: 9px 4px; border-bottom: 1px dashed var(--line); text-decoration: none; color: var(--text); font-size: 14px; }
   .cat-list li a::before { content: "\f054"; font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: 10px; color: var(--key); margin-right: 8px; }
   .cat-list li a span:first-child { flex: 1; }
+  .cat-list li a span:only-child { line-height: 1.6; }
+  .widget-more { display: block; text-align: right; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--key); text-decoration: none; }
+  .widget-more i { margin-left: 6px; }
+  .widget-more:hover { text-decoration: underline; }
   .cat-list li a .cnt { font-size: 12px; color: #999; }
   .cat-list li a:hover { color: var(--key); }
   .sister-banner { /* 実装時はバナー画像1枚に置き換え */
@@ -880,13 +884,15 @@
       </div>
 
       <div class="widget" data-cocoon="ナビメニュー ウィジェット">
-        <h3 class="widget-title"><i class="fa-solid fa-signs-post"></i>結末から探す</h3>
+        <h3 class="widget-title"><i class="fa-solid fa-book-open"></i>お役立ちコラム</h3>
         <ul class="cat-list">
-          <li><a href="./#outcome"><span>関係を再構築した</span></a></li>
-          <li><a href="./#outcome"><span>離婚した</span></a></li>
-          <li><a href="./#outcome"><span>慰謝料を請求した</span></a></li>
-          <li><a href="./#outcome"><span>浮気はなかった</span></a></li>
+          <li><a href="#"><span>自力の浮気調査が裁判で"逆効果"になる5つのパターン</span></a></li>
+          <li><a href="#"><span>慰謝料請求で「足りる証拠」と「足りない証拠」</span></a></li>
+          <li><a href="#"><span>浮気の証拠をつかんだ直後にやってはいけない3つのこと</span></a></li>
+          <li><a href="#"><span>新居に入る前の15分チェック</span></a></li>
+          <li><a href="#"><span>契約してはいけない探偵事務所の特徴</span></a></li>
         </ul>
+        <a href="#" class="widget-more">お役立ちコラム一覧へ<i class="fa-solid fa-angle-right"></i></a>
       </div>
 
       <div data-cocoon="カスタムHTML（バナー）">
