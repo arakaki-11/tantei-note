@@ -216,15 +216,6 @@
   .box-menu .t { font-weight: 700; font-size: 14.5px; line-height: 1.5; }
   .box-menu .d { font-size: 11.5px; color: var(--text-soft); line-height: 1.6; margin-top: 4px; }
 
-  /* ---------- タグへのリンク一覧（テキストモードで貼るHTML＋追加CSS） ---------- */
-  .tag-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag-links a {
-    display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--text); font-size: 13px;
-    border: 1px solid var(--line); border-radius: 4px; padding: 5px 12px; background: #fff; transition: border-color .2s, color .2s;
-  }
-  .tag-links a::before { content: "#"; color: var(--key); font-weight: 700; margin-right: -2px; }
-  .tag-links a:hover { border-color: var(--key); color: var(--key); }
-
   /* ---------- このサイトについて：白抜きボックス（スタイル）＋チェックリスト（追加CSS） ---------- */
   .about-text p { font-size: 15px; margin: 0 0 1em; }
   .blank-box { position: relative; border: 2px solid var(--key); border-radius: 8px; padding: 26px 20px 14px; margin: 34px 0 0; }
@@ -512,8 +503,6 @@
   .entry-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 24px; }
   .entry-tags a { font-size: 12.5px; text-decoration: none; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 10px; }
   .entry-tags a.cat { background: var(--key); border-color: var(--key); color: #fff; }
-  .entry-tags a:not(.cat)::before { content: "#"; color: var(--key); font-weight: 700; margin-right: 3px; }
-  .entry-tags a:hover:not(.cat) { border-color: var(--key); color: var(--key); }
   .share { margin: 0 0 32px; }
   .share-title { text-align: center; font-size: 13px; color: #777; margin-bottom: 8px; }
   .share-buttons { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
@@ -797,11 +786,6 @@
         <footer>
           <div class="entry-tags" data-cocoon="カテゴリー・タグ（設定のみ）">
             <a href="./#new" class="cat">浮気・不倫調査</a>
-            <a href="./#outcome">夫の浮気</a>
-            <a href="./#outcome">職場不倫</a>
-            <a href="./#outcome">慰謝料を請求した</a>
-            <a href="./#outcome">関係を再構築した</a>
-            <a href="./#outcome">費用20〜40万円</a>
           </div>
 
           <div class="share" data-cocoon="SNSシェアボタン（設定のみ）">
