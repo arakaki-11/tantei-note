@@ -8,8 +8,8 @@
 
 ## 方針
 
-- テーマのテンプレート（PHP）は編集しない
-- 記事の外側（パンくず・タイトル・日付・アイキャッチ・目次・タグ・シェア・投稿者情報・ページ送り・関連記事）は、**Cocoon設定だけ**で出す
+- 親テーマ（Cocoon）のファイルは編集しない。子テーマは作るが、できるだけ最小限にする（子テーマのルールはテーマ担当の `docs/themes.md`）
+- 記事の外側（パンくず・カテゴリー・タイトル・日付・アイキャッチ・目次・シェア・投稿者情報・ページ送り・関連記事）は、**Cocoon設定だけ**で出す。タグは表示しない
 - 本文は、**毎回同じ骨組みの「記事テンプレート」**をテキストタブに貼り、中身を書き換えて作る
 - 本文の装飾は、Cocoonの「スタイル」（補足情報ボックス・タブボックス・付箋風ボックス・マーカー）と**吹き出し**を使い、足りない部分だけ追加CSSで作る
 
@@ -20,11 +20,10 @@
 | 部品 | 設定場所 | 内容 |
 |---|---|---|
 | パンくずリスト | Cocoon設定 > 投稿 | 位置「メイン上」 |
-| カテゴリー・タグ | Cocoon設定 > 投稿 | カテゴリーはタイトルの上、タグは本文の下に表示 |
+| カテゴリー・タグ | Cocoon設定 > 投稿 | カテゴリーはタイトルの上（本文の下にもカテゴリーラベルを表示）。タグは表示しない |
 | 日付 | Cocoon設定 > 投稿 | 投稿日・更新日の両方を表示 |
 | アイキャッチ | Cocoon設定 > 投稿 | 本文上に表示。キャプション（「※画像はイメージです」）を表示 |
-| 目次 | Cocoon設定 > 目次 | 表示「オン」、表示条件「見出し2つ以上」、表示深さ「H2のみ」、番号付き、初期状態「表示」 |
-| 目次ウィジェット | 外観 > ウィジェット | サイドバーの最後に [C] 目次 を置き、Cocoon設定 > サイドバー で「最後のウィジェットを追従」をオン |
+| 目次 | Cocoon設定 > 目次 | 表示「オン」、表示条件「見出し2つ以上」、表示深さ「H2のみ」、番号付き。開閉ボタンを出し、初期状態は「閉じる」（「目次 [表示]」をクリックで開く） |
 | SNSシェア | Cocoon設定 > SNSシェア | 本文下のみ表示。X／Facebook／はてブ／LINE／コピー。ボタンは「ブランドカラー（白抜き）」 |
 | 投稿者情報 | Cocoon設定 > 投稿 ＋ ユーザー > プロフィール | 投稿者を「探偵実話 編集部」にし、プロフィール文とアイコン画像を登録 |
 | ページ送り | Cocoon設定 > 投稿 | 前後の記事を表示（サムネイルあり） |
@@ -47,7 +46,7 @@
 |---|---|
 | タイトル | 「依頼のきっかけ」――調査でわかったこと　の形にそろえる |
 | カテゴリー | 調査の種類（1つだけ） |
-| タグ | 対象（夫の浮気など）・きっかけ（職場不倫など）・結末（慰謝料を請求した、関係を再構築した…）・費用帯（費用20〜40万円…） |
+| タグ | 表示しない |
 | 抜粋 | `結末：慰謝料120万円・再構築｜30代後半・女性／調査3日間・297,000円`（トップと関連記事のカードに出る） |
 | アイキャッチ | 1枚。キャプションに「※画像はイメージです」 |
 | 本文 | 下の「3. 記事テンプレート」を貼って書き換える |
@@ -103,8 +102,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 
 【吹き出し：ご依頼者】
 
-<div class="blank-box bb-tab bb-point">
-<p class="ttl">探偵の見立て</p>
+<div class="blank-box bb-tab bb-point" data-label="探偵の見立て">
 <p></p>
 </div>
 
@@ -122,12 +120,14 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 <p class="note">※ 料金体系は探偵社によって異なります。上記は提携探偵社Aの一例です。</p>
 
 <h2>実際の調査記録</h2>
-<h3>DAY 1：○週目・○曜日　00:00〜00:00</h3>
-<ul class="timeline">
-<li><b>00:00</b>【出来事】</li>
-<li class="key"><b>00:00</b>【重要な出来事（色付きで強調）】</li>
-</ul>
+<p>【調査の体制（調査員の人数・組み合わせなど）】</p>
+<h3>DAY 1｜○週目・○曜日　【この日の見出し】</h3>
+<p>【その日の流れを読み物として書く。重要な時刻や場面は <strong>21時50分</strong> のように太字にする】</p>
 <div class="sticky"><b>この日の成果：</b></div>
+
+<div class="blank-box bb-tab bb-point" data-label="【補足の見出し】">
+<p></p>
+</div>
 
 <h2>調査結果</h2>
 <div class="stat-boxes">
@@ -138,15 +138,12 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 <h3>判明した事実</h3>
 <p>【判明した事実を文章で】</p>
 
-<h2>その後 ― 依頼者が選んだ道と現在</h2>
+<h2>その後 ― 依頼者が選んだ道</h2>
+<p>報告書を受け取ったあと、Aさんがどのように動かれたのかを時系列でご紹介します。</p>
 <ol class="step-list">
 <li><span class="when">報告から1週間後</span><strong>【見出し】</strong>【本文】</li>
 </ol>
-
-<div class="now-box">
-<p>【1年後の様子】</p>
-【吹き出し：ご依頼者】
-</div>
+<p class="note">【補足（弁護士費用など）】</p>
 
 <h2>担当調査員のコメント</h2>
 【吹き出し：担当調査員】
@@ -160,6 +157,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 </div>
 ```
 
+- タブボックスのラベルは「ポイント」ではなく、`data-label="…"` に書いた見出しを表示します（追加CSSで差し替え）。文言は記事ごとに `data-label` を書き換えます。
 - `memo-box`（補足情報）・`blank-box bb-tab bb-point`（タブボックス・ポイント）・`sticky`（付箋風ボックス）・`marker-under-red`（赤マーカー）は Cocoon のスタイルのクラス名を想定しています。ビジュアルタブの「スタイル」プルダウンからも挿入できます。
 - 文中のマーカーは、ビジュアルタブで文字を選んで「スタイル > マーカー（赤・下線）」を使います。
 
@@ -194,28 +192,16 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 .person-boxes .who { font-weight: 700; color: #9c1c38; margin: 0 0 6px; }
 .person-boxes ul { font-size: 14px; }
 
-/* ===== タブボックス（ポイント）の色をサブカラーに ===== */
+/* ===== タブボックス（ポイント）：色をサブカラーに、ラベルを data-label の見出しに ===== */
 .blank-box.bb-point { border-color: #2d78c0; }
 .blank-box.bb-point::before { background-color: #2d78c0; }
-.blank-box .ttl { font-weight: 700; color: #2d78c0; margin-bottom: 6px; }
+.blank-box.bb-point[data-label]::before { content: "\f0eb  " attr(data-label); }
 
 /* ===== 表：合計行 ===== */
 .article table.std td.num { text-align: right; white-space: nowrap; }
 .article table.std tr.total td { background: #fbf1f3; font-weight: 700; }
 .article table.std tr.total td.num { color: #9c1c38; font-size: 16px; }
 .article .note { font-size: 12.5px; color: #666; }
-
-/* ===== 調査記録のタイムライン ===== */
-.article .timeline { list-style: none; margin: 0 0 12px 8px; padding: 0 0 0 4px; border-left: 2px solid #e2e2e2; }
-.article .timeline li { position: relative; padding: 7px 8px 7px 22px; margin: 0; font-size: 14.5px; }
-.article .timeline li::before {
-  content: ""; position: absolute; left: -7px; top: 15px; width: 12px; height: 12px;
-  border-radius: 50%; background: #fff; border: 2px solid #aaa;
-}
-.article .timeline li.key { background: #fbf1f3; border-radius: 0 6px 6px 0; }
-.article .timeline li.key::before { background: #9c1c38; border-color: #9c1c38; }
-.article .timeline b { display: inline-block; min-width: 52px; }
-.article .timeline li.key b { color: #9c1c38; }
 
 /* ===== 付箋風ボックス（この日の成果）の色 ===== */
 .article .sticky { border-left-color: #9c1c38; }
@@ -239,32 +225,23 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 .article .step-list li:last-child::after { display: none; }
 .article .step-list strong { display: block; }
 .article .step-list .when { display: inline-block; font-size: 11.5px; font-weight: 700; color: #9c1c38; background: #fbf1f3; padding: 0 8px; border-radius: 3px; }
-
-/* ===== 1年後の現在 ===== */
-.now-box { position: relative; border: 2px solid #9c1c38; border-radius: 8px; padding: 26px 20px 6px; margin: 36px 0 10px; }
-.now-box::before {
-  content: "NOW ― 1年後の現在"; position: absolute; top: -14px; left: 16px;
-  background: #9c1c38; color: #fff; font-size: 13px; font-weight: 700; padding: 2px 14px; border-radius: 4px;
-}
 ```
 
 クラス名 `.article` `.blank-box` `.bb-point` `.sticky` `.memo-box` は Cocoon の標準のものを想定しています。バージョンによって違う場合があるので、実装するときに開発者ツールで確認してください。
-「1年後の現在」のように**ラベル文字がCSSに書いてある**ボックスは、文言を変えたいときはCSS側を直します。
+タブボックスのアイコン（`\f0eb`：電球）は、Cocoonが読み込むFont Awesomeのバージョンで表示が変わることがあります。
 
 ---
 
 ## 5. サイドバー（記事ページ）
 
-トップと同じウィジェットに、最後に「目次」を追加します。
-
 1. 検索
-2. [C] 人気記事（ランキング・3件）
-3. カテゴリー（投稿数を表示）
-4. ナビメニュー「結末から探す」
+2. [C] 人気記事（見出し「よく読まれている事例」、ランキング・5件）
+3. カテゴリー（見出し「調査の種類」、投稿数を表示）
+4. ナビメニュー「お役立ちコラム」（コラム5本。最後に「お役立ちコラム一覧へ」のリンク）
 5. 探偵の窓口バナー（画像 または カスタムHTML）
-6. [C] 目次 ← 最後のウィジェットなので追従する
 
-トップページでは目次が出ないため、6 は「投稿ページのみ表示」にします（Cocoonのウィジェット表示設定を使用）。
+サイドバーに目次ウィジェットは置きません（目次は本文中の自動挿入のみ）。
+トップのサイドバーとの違い：プロフィールがなく、「お役立ちコラム」のナビメニューがあります。ウィジェットの表示ページはCocoonのウィジェット表示設定で分けます。
 
 ---
 

@@ -28,7 +28,7 @@
 ├── tantei-note-sample.html   記事ページの共通サンプル
 ├── images/                   共通画像（top2/・top3/ からも ../images/ で参照）
 ├── top2/                     top2（Cocoon版トップ）。記事ページのCocoon版・実装メモ・ロゴ画像を含む
-├── top3/                     top3（top2の配色違い）。実装メモを含む
+├── top3/                     top3（top2の配色違い。削除予定）。実装メモを含む
 └── .github/workflows/        FTPデプロイ用ワークフロー
 ```
 
@@ -37,7 +37,7 @@
 
 ## パターンの呼び名
 
-- **top1** = ルートの `index.html`、**top2** = `top2/`、**top3** = `top3/`
+- **top1** = ルートの `index.html`、**top2** = `top2/`、**top3** = `top3/`（削除予定）
 - 依頼は「topNのモックを元に〜」の形で来ることを前提とする
 - ルートの `tantei-note-sample.html` は特定のパターンではなく、記事ページの共通サンプルとして扱う
 
