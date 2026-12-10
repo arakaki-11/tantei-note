@@ -31,7 +31,7 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
 | 項目 | 内容 |
 |---|---|
 | エントリ | `top2/index.html`（トップ）、`top2/tantei-note-sample.html`（Cocoon版記事ページ）、`top2/tantei-note-sample-02.html`（Cocoon版記事ページ・サンプル02） |
-| 依存ファイル | `top2/images/logo.png`（ヘッダーロゴ）、`../images/case-012.jpg`（アピールエリア背景・新着1件目・人気記事1位・記事アイキャッチ） |
+| 依存ファイル | `top2/images/logo.png`（ヘッダーロゴ）、`top2/images/sample-02.jpg`（記事02のアイキャッチ）、`../images/case-012.jpg`（アピールエリア背景・新着1件目・人気記事1位・記事アイキャッチ） |
 | 単体で完結しない部分 | `../images/case-012.jpg` をルートから参照。記事へのリンクは top2 内の `tantei-note-sample.html`（新着3件目・人気記事3位のみ `tantei-note-sample-02.html`） |
 | CSS/JS | 各HTMLの `<style>` 内に全CSS。JSは「Cocoon機能を表示」切り替えのみ |
 | 外部 | Google Fonts（Noto Sans JP のみ）、Font Awesome 6.5.2（cdnjs） |
@@ -58,7 +58,7 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
   - 構成: パンくず → 記事ヘッダー（CASE No.・カテゴリー/タグ・タイトル・リード・公開日・寄稿者）→ 概要表（依頼者・対象・期間・費用・結果・その後）→ 目次 → 5章（ご相談内容／調査プランと費用／調査記録／調査結果／その後）→ 窓口導線 → 関連事例 ＋ サイドバー（種類・結末・費用で探す、窓口導線）
   - 画像は使用していない。top1 と同じ配色・フォント
 - `top2/tantei-note-sample.html`: 同じ事例を Cocoon の部品（目次・吹き出し・タブボックス・付箋風ボックス・SNSシェア・関連記事など）で組み直した版。top2 の投稿ページの元。タグは表示せず、サイドバーに「お役立ちコラム」がある
-- `top2/tantei-note-sample-02.html`: top2 のサンプル記事02（単身赴任の夫の事例）。外枠は `top2/tantei-note-sample.html` と同じで、本文だけをクラシックエディターのコードエディターに貼る想定のインラインstyle付きHTMLに差し替えたもの。本文内に目次を手書きで含む（WordPressではCocoonの自動目次をこの記事だけ非表示にする）。アイキャッチは画像ではなく `.ph-house` のダミー。本文の表はCocoon標準の表の見た目をモック内CSSで再現。トップの新着3件目・人気記事3位、01のページ送り「次の記事」・人気記事3位からリンク
+- `top2/tantei-note-sample-02.html`: top2 のサンプル記事02（単身赴任の夫の事例）。外枠は `top2/tantei-note-sample.html` と同じで、本文だけをクラシックエディターのコードエディターに貼る想定のインラインstyle付きHTMLに差し替えたもの。本文内に目次を手書きで含む（WordPressではCocoonの自動目次をこの記事だけ非表示にする）。アイキャッチは `top2/images/sample-02.jpg`（トップのカード・人気記事のサムネイルは `.ph-house` のダミーのまま）。本文の表はCocoon標準の表の見た目をモック内CSSで再現。トップの新着3件目・人気記事3位、01のページ送り「次の記事」・人気記事3位からリンク
 
 ## 4. 共通ファイル images/
 
@@ -66,6 +66,7 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
 |---|---|
 | `images/case-012.jpg`（1000×625） | top1（ヒーロー注目事例 `.im-case012`）、top2 トップ（アピールエリア背景、`.ph-012`：新着1件目・人気記事1位）、top2 記事（アイキャッチ、人気記事1位）、top3（top2トップと同じ箇所） |
 | `top2/images/logo.png`（574×120、top2専用） | top2 トップ・記事のヘッダーロゴ |
+| `top2/images/sample-02.jpg`（1200×675、top2専用） | top2 サンプル記事02（`tantei-note-sample-02.html`）のアイキャッチ |
 
 - `images/` 内の既存ファイルを変更・削除する前に、`grep -rn "images/<ファイル名>"` で全パターンの使用箇所を確認すること
 - それ以外のサムネイル（`.im-office` `.ph-phone` など）は画像ではなく CSS グラデーションの仮の画像。実装時はアイキャッチ画像に置き換える
@@ -113,7 +114,7 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
 | パターン | コピーが必要な画像 |
 |---|---|
 | top1 | `images/case-012.jpg` |
-| top2 | `top2/images/logo.png`、`images/case-012.jpg` |
+| top2 | `top2/images/logo.png`、`top2/images/sample-02.jpg`、`images/case-012.jpg` |
 | top3（削除予定・対象外） | `images/case-012.jpg` |
 | 記事サンプル（ルート） | なし |
 
@@ -132,6 +133,7 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
 
 | 日付 | 対象 | 変更内容 |
 |---|---|---|
+| 2026-12-10 | top2、images | サンプル記事02のアイキャッチに画像 `top2/images/sample-02.jpg` を追加 |
 | 2026-12-10 | top2 | サンプル記事02（`top2/tantei-note-sample-02.html`）を追加。トップの新着3件目・人気記事3位のタイトル／抜粋を02に合わせて変更しリンク先を02に、01の「次の記事」・人気記事3位も02へ。`cocoon-memo-article.md` に02の注意点を追記 |
 | 2026-12-09 | top2（実装メモ） | `cocoon-memo.md`・`cocoon-memo-article.md` を現在のHTMLに合わせて更新（結末から探す→お役立ちコラム、メニュー・フッター、タグは使わない、目次は初期状態で閉じる、調査記録を読み物形式に、NOWボックス削除、タブボックスのラベル、サイドバー構成、子テーマは最小限の方針） |
 | 2026-12-09 | top3 | 削除予定であることを記載（ファイルはまだ残っている） |
