@@ -30,9 +30,9 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
 
 | 項目 | 内容 |
 |---|---|
-| エントリ | `top2/index.html`（トップ）、`top2/tantei-note-sample.html`（Cocoon版記事ページ）、`top2/tantei-note-sample-02.html`（Cocoon版記事ページ・サンプル02） |
+| エントリ | `top2/index.html`（トップ）、`top2/tantei-note-sample.html`（Cocoon版記事ページ）、`top2/tantei-note-sample-02.html`（Cocoon版記事ページ・サンプル02）、`top2/tantei-note-sample-03.html`（Cocoon版記事ページ・サンプル03） |
 | 依存ファイル | `top2/images/logo.png`（ヘッダーロゴ）、`top2/images/sample-02.jpg`（記事02のアイキャッチ、`.ph-sample02`：新着3件目・人気記事3位）、`../images/case-012.jpg`（アピールエリア背景・新着1件目・人気記事1位・記事アイキャッチ） |
-| 単体で完結しない部分 | `../images/case-012.jpg` をルートから参照。記事へのリンクは top2 内の `tantei-note-sample.html`（新着3件目・人気記事3位のみ `tantei-note-sample-02.html`） |
+| 単体で完結しない部分 | `../images/case-012.jpg` をルートから参照。記事へのリンクは top2 内の `tantei-note-sample.html`（新着2件目のみ `tantei-note-sample-03.html`、新着3件目・人気記事3位のみ `tantei-note-sample-02.html`） |
 | CSS/JS | 各HTMLの `<style>` 内に全CSS。JSは「Cocoon機能を表示」切り替えのみ |
 | 外部 | Google Fonts（Noto Sans JP のみ）、Font Awesome 6.5.2（cdnjs） |
 | 実装メモ | `top2/cocoon-memo.md`（トップ）、`top2/cocoon-memo-article.md`（記事）。Cocoon設定・メニュー・貼り付け用HTML・追加CSS。HTMLに合わせて更新済み（2026-12-09） |
@@ -59,6 +59,7 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
   - 画像は使用していない。top1 と同じ配色・フォント
 - `top2/tantei-note-sample.html`: 同じ事例を Cocoon の部品（目次・吹き出し・タブボックス・付箋風ボックス・SNSシェア・関連記事など）で組み直した版。top2 の投稿ページの元。タグは表示せず、サイドバーに「お役立ちコラム」がある
 - `top2/tantei-note-sample-02.html`: top2 のサンプル記事02（単身赴任の夫の事例）。外枠・本文の部品・見た目とも `top2/tantei-note-sample.html` と同じ（本文の文章だけが違う）。アイキャッチと、各ページのサムネイル（`.ph-sample02`）は `top2/images/sample-02.jpg`。トップの新着3件目・人気記事3位、01のページ送り「次の記事」・人気記事3位からリンク
+- `top2/tantei-note-sample-03.html`: top2 のサンプル記事03（毎週水曜日に帰宅が遅い夫の事例。結果は浮気なし・コンセプトカフェ通い）。外枠・本文の部品・見た目とも `top2/tantei-note-sample.html` と同じ（本文の文章だけが違う）。アイキャッチは仮の CSS グラデーション（`.im-sample03`、トップのサムネイルは `.ph-phone`）。トップの新着2件目、01の「前の記事」、02の「次の記事」からリンク
 
 ## 4. 共通ファイル images/
 
@@ -133,6 +134,7 @@ top2・top3 は左下の「Cocoon機能を表示」ボタンで、各ブロッ�
 
 | 日付 | 対象 | 変更内容 |
 |---|---|---|
+| 2026-12-11 | top2 | サンプル記事03（`top2/tantei-note-sample-03.html`）を追加。トップの新着2件目（旧「マッチングアプリで知り合った相手との浮気…」）のタイトル・抜粋を03に合わせて変更しリンク先を03に、01の「前の記事」・02の「次の記事」も03へ。`cocoon-memo-article.md` に03の説明を追記 |
 | 2026-12-10 | top2 | 記事02の本文を記事01と同じ部品（概要表・目次・吹き出し・タブボックス・付箋風ボックス・数字ボックス・ステップ・窓口導線）で組み直し、インラインstyleと02専用の表のCSSを削除。`cocoon-memo-article.md` の02の説明も更新 |
 | 2026-12-10 | top2 | トップの新着3件目・人気記事3位、記事01の「次の記事」・人気記事3位、記事02の人気記事3位のサムネイルを `.ph-house` から `.ph-sample02`（`top2/images/sample-02.jpg`）に変更 |
 | 2026-12-10 | top2、images | サンプル記事02のアイキャッチに画像 `top2/images/sample-02.jpg` を追加 |
