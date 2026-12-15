@@ -240,12 +240,10 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 .article .step-list strong { display: block; }
 .article .step-list .when { display: inline-block; font-size: 11.5px; font-weight: 700; color: #9c1c38; background: #fbf1f3; padding: 0 8px; border-radius: 3px; }
 
-/* ===== スマホ（600px以下）だけ本文を大きく・行間を広く・左右の余白を狭く（PCは変更なし） ===== */
-/* ※2026-12-15 時点では記事01（tantei-note-sample.html）だけに適用して試している */
-/* ※記事03（tantei-note-sample-03.html）は比較用に「文字サイズだけ大きくする」パターン：下の .main の余白と line-height: 2 を入れず、font-size だけ適用 */
+/* ===== スマホ（600px以下）だけ本文を大きく・左右の余白を狭く（PC・行間は変更なし） ===== */
 @media (max-width: 600px) {
   .main { padding-left: 12px; padding-right: 12px; }
-  .article { font-size: 17px; line-height: 2; }
+  .article { font-size: 17px; }
   .article .speech-balloon,
   .article .check-list li,
   .article .step-list li { font-size: 16px; }
@@ -256,7 +254,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 }
 ```
 
-スマホの本文サイズは、Cocoon設定 > 全体 の「モバイルサイトフォント」（サイズ）で 17px にしてもよい。その場合は上の `.article { font-size: 17px; … }` の `font-size` は不要（行間の指定は残す）。
+スマホの本文サイズは、Cocoon設定 > 全体 の「モバイルサイトフォント」（サイズ）で 17px にしてもよい。その場合は上の `.article { font-size: 17px; }` は不要。
 
 クラス名 `.article` `.blank-box` `.bb-point` `.sticky` `.memo-box` は Cocoon の標準のものを想定しています。バージョンによって違う場合があるので、実装するときに開発者ツールで確認してください。
 タブボックスのアイコン（`\f0eb`：電球）は、Cocoonが読み込むFont Awesomeのバージョンで表示が変わることがあります。
