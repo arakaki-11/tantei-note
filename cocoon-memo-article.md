@@ -85,7 +85,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 
 <div class="case-summary">
 <table>
-<tr><th>ご依頼者</th><td></td></tr>
+<tr><th>依頼者</th><td></td></tr>
 <tr><th>調査対象</th><td></td></tr>
 <tr><th>調査内容</th><td></td></tr>
 <tr><th>調査期間</th><td></td></tr>
