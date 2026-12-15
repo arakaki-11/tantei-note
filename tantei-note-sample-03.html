@@ -537,6 +537,18 @@
   .side-sister .m { font-size: 20px; font-weight: 700; letter-spacing: .1em; margin: 2px 0 10px; }
   .side-sister .go { display: inline-block; background: #fff; color: var(--key); font-weight: 700; font-size: 12.5px; padding: 6px 18px; border-radius: 30px; }
 
+  /* 本文の文字サイズ：スマホ（600px以下）だけ大きくする（PCは変更なし。行間・余白は変えない） */
+  @media (max-width: 600px) {
+    .entry-content { font-size: 17px; }
+    .entry-content .speech-balloon,
+    .entry-content .check-list li,
+    .entry-content .step-list li { font-size: 16px; }
+    .entry-content .case-summary table,
+    .entry-content .toc { font-size: 15.5px; }
+    .entry-content .person-boxes ul,
+    .entry-content .sticky { font-size: 15px; }
+  }
+
 
   /* アイキャッチ：サンプル記事03は仮の画像（CSSグラデーション。画像を用意したら差し替え） */
   .eyecatch.im-sample03 { background: url("images/sample-03.jpg") center / cover no-repeat; }

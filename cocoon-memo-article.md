@@ -242,6 +242,7 @@ Cocoonの「テンプレート」機能に登録しておくと、エディタ�
 
 /* ===== スマホ（600px以下）だけ本文を大きく・行間を広く・左右の余白を狭く（PCは変更なし） ===== */
 /* ※2026-12-15 時点では記事01（tantei-note-sample.html）だけに適用して試している */
+/* ※記事03（tantei-note-sample-03.html）は比較用に「文字サイズだけ大きくする」パターン：下の .main の余白と line-height: 2 を入れず、font-size だけ適用 */
 @media (max-width: 600px) {
   .main { padding-left: 12px; padding-right: 12px; }
   .article { font-size: 17px; line-height: 2; }
