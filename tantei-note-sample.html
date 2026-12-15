@@ -154,7 +154,7 @@
   .content-in { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
   @media (max-width: 1023px) { .content-in { grid-template-columns: minmax(0, 1fr); } }
   .main { background: var(--card); border-radius: 8px; padding: 36px 32px 44px; min-width: 0; }
-  @media (max-width: 600px) { .main { padding: 24px 16px 32px; border-radius: 0; margin: 0 -16px; } }
+  @media (max-width: 600px) { .main { padding: 24px 12px 32px; border-radius: 0; margin: 0 -16px; } } /* スマホは左右の余白を狭めて本文を読みやすく */
 
   /* 見出し（追加CSSで装飾） */
   .main h2 {
@@ -537,6 +537,18 @@
   .side-sister .s { font-size: 12px; }
   .side-sister .m { font-size: 20px; font-weight: 700; letter-spacing: .1em; margin: 2px 0 10px; }
   .side-sister .go { display: inline-block; background: #fff; color: var(--key); font-weight: 700; font-size: 12.5px; padding: 6px 18px; border-radius: 30px; }
+
+  /* 本文の文字サイズ：スマホ（600px以下）だけ大きくする（PCは変更なし） */
+  @media (max-width: 600px) {
+    .entry-content { font-size: 17px; line-height: 2; }
+    .entry-content .speech-balloon,
+    .entry-content .check-list li,
+    .entry-content .step-list li { font-size: 16px; }
+    .entry-content .case-summary table,
+    .entry-content .toc { font-size: 15.5px; }
+    .entry-content .person-boxes ul,
+    .entry-content .sticky { font-size: 15px; }
+  }
 
 </style>
 </head>
